@@ -7,6 +7,7 @@ struct SettingsView: View {
 
     @State private var showAbout = false
     @State private var showPrivacy = false
+    @State private var copiedHandle = false
 
     var body: some View {
         NavigationStack {
@@ -18,6 +19,7 @@ struct SettingsView: View {
                     VStack(spacing: 20) {
                         securitySection
                         appearanceSection
+                        developerSection
                         aboutSection
                     }
                     .padding(20)
@@ -93,6 +95,126 @@ struct SettingsView: View {
         }
     }
 
+    private var developerSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Developer")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+
+            VStack(spacing: 14) {
+                HStack(spacing: 14) {
+                    ZStack {
+                        Circle()
+                            .fill(
+                                LinearGradient(
+                                    colors: [BlueTheme.primaryBlue, BlueTheme.secondaryBlue],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
+                            .frame(width: 52, height: 52)
+                        Text("SR")
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.white)
+                    }
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(spacing: 6) {
+                            Text("Sovann Rotha")
+                                .font(.headline)
+                            Text("By ShotDi")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(BlueTheme.secondaryBlue)
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 2)
+                                .background(BlueTheme.primaryBlue.opacity(0.18), in: Capsule())
+                        }
+                        Text("iOS & Swift Developer")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Spacer()
+                }
+
+                Divider()
+
+                developerInfoRow(icon: "person.text.rectangle", label: "Name", value: "Sovann Rotha")
+                developerInfoRow(icon: "sparkles", label: "Age", value: "15")
+                developerInfoRow(icon: "calendar", label: "Date of Birth", value: "10/09/2011")
+                developerInfoRow(icon: "mappin.and.ellipse", label: "Location", value: "Battambang, Cambodia")
+
+                Divider()
+
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Social Developer")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+
+                    HStack(spacing: 10) {
+                        if let githubURL = URL(string: "https://github.com/roroc858-dev") {
+                            Link(destination: githubURL) {
+                                Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.white)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 10)
+                                    .background(BlueTheme.primaryBlue, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            }
+                        }
+
+                        if let repoURL = URL(string: "https://github.com/roroc858-dev/Authenticator-Blue") {
+                            Link(destination: repoURL) {
+                                Label("Source Repo", systemImage: "star.fill")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(BlueTheme.secondaryBlue)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 10)
+                                    .background(BlueTheme.primaryBlue.opacity(0.18), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            }
+                        }
+                    }
+
+                    Button {
+                        UIPasteboard.general.string = "ShotDi"
+                        HapticManager.impact(.light)
+                        withAnimation { copiedHandle = true }
+                        Task {
+                            try? await Task.sleep(for: .seconds(1.5))
+                            withAnimation { copiedHandle = false }
+                        }
+                    } label: {
+                        HStack {
+                            Label(copiedHandle ? "Copied @ShotDi" : "Developer Tag: @ShotDi", systemImage: copiedHandle ? "checkmark" : "doc.on.doc")
+                                .font(.caption.weight(.medium))
+                            Spacer()
+                            Text(copiedHandle ? "Copied" : "Copy")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(BlueTheme.secondaryBlue)
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 9)
+                        .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(16)
+            .liquidGlassCard(cornerRadius: 20)
+        }
+    }
+
+    private func developerInfoRow(icon: String, label: String, value: String) -> some View {
+        HStack {
+            Label(label, systemImage: icon)
+                .foregroundStyle(.secondary)
+            Spacer()
+            Text(value)
+                .fontWeight(.medium)
+        }
+        .font(.subheadline)
+    }
+
     private var aboutSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("About")
@@ -135,31 +257,49 @@ struct SettingsView: View {
 
     private var aboutSheet: some View {
         NavigationStack {
-            VStack(spacing: 18) {
-                Image(systemName: "lock.shield.fill")
-                    .font(.system(size: 56))
-                    .foregroundStyle(BlueTheme.secondaryBlue)
+            ScrollView {
+                VStack(spacing: 18) {
+                    Image(systemName: "lock.shield.fill")
+                        .font(.system(size: 56))
+                        .foregroundStyle(BlueTheme.secondaryBlue)
 
-                Text("Authenticator Blue")
-                    .font(.title2.weight(.bold))
-                Text("Version 1.0.0")
+                    VStack(spacing: 4) {
+                        Text("Authenticator Blue")
+                            .font(.title2.weight(.bold))
+                        Text("Version 1.0.0 · By ShotDi")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label("100% Local Storage (Keychain)", systemImage: "checkmark.circle.fill")
+                        Label("RFC 6238 TOTP (SHA-1, SHA-256, SHA-512)", systemImage: "checkmark.circle.fill")
+                        Label("Face ID & Auto-Lock Protection", systemImage: "checkmark.circle.fill")
+                        Label("AES-256-GCM Encrypted Backup", systemImage: "checkmark.circle.fill")
+                    }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .liquidGlassCard(cornerRadius: 20)
 
-                VStack(alignment: .leading, spacing: 10) {
-                    Label("100% Local Storage (Keychain)", systemImage: "checkmark.circle.fill")
-                    Label("RFC 6238 TOTP (SHA-1, SHA-256, SHA-512)", systemImage: "checkmark.circle.fill")
-                    Label("Face ID & Auto-Lock Protection", systemImage: "checkmark.circle.fill")
-                    Label("AES-256-GCM Encrypted Backup", systemImage: "checkmark.circle.fill")
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Developer Information")
+                            .font(.headline)
+                        Text("Built by Sovann Rotha (ShotDi)")
+                            .font(.subheadline.weight(.medium))
+                        Text("Age: 15 · Born: 10/09/2011")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Text("Battambang, Cambodia")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .liquidGlassCard(cornerRadius: 20)
                 }
-                .font(.subheadline)
-                .padding(20)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .liquidGlassCard(cornerRadius: 20)
-
-                Spacer()
+                .padding(24)
             }
-            .padding(24)
             .navigationTitle("About")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

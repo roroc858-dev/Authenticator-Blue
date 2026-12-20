@@ -74,7 +74,7 @@ struct AccountDetailView: View {
 
     private var codeHeroCard: some View {
         VStack(spacing: 16) {
-            ServiceIconView(issuer: liveAccount.issuer, size: 64)
+            ServiceIconView(issuer: liveAccount.issuer, size: 70)
 
             VStack(spacing: 4) {
                 Text(liveAccount.issuer.isEmpty ? "Authenticator" : liveAccount.issuer)
@@ -85,8 +85,9 @@ struct AccountDetailView: View {
             }
 
             Text(codeState.formattedCode)
-                .font(.system(size: 42, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(.primary)
+                .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
+                .foregroundStyle(codeState.remainingSeconds <= 5 ? .orange : .primary)
+                .contentTransition(.numericText())
                 .padding(.top, 4)
 
             CountdownRingView(
