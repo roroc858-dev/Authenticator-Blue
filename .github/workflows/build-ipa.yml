@@ -1,0 +1,68 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'iOS/**'
+      - 'Sources/**'
+      - 'Package.swift'
+      - '.github/workflows/build-ipa.yml'
+
+jobs:
+  build-ipa:
+    name: Build Unsigned IPA
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for iOS Xcode project
+        id: check_project
+        run: |
+          if [ -d "iOS/AuthenticatorBlue.xcodeproj" ] || [ -f "iOS/project.yml" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No iOS Xcode project found yet (iOS/AuthenticatorBlue.xcodeproj or iOS/project.yml). Complete Stage 4 to add the native iOS target, then re-run this workflow to generate AuthenticatorBlue.ipa."
+          fi
+
+      - name: Generate Xcode project with XcodeGen
+        if: steps.check_project.outputs.ready == 'true' && !hashFiles('iOS/AuthenticatorBlue.xcodeproj/project.pbxproj')
+        run: |
+          brew install xcodegen
+          cd iOS && xcodegen generate
+
+      - name: Select Xcode
+        if: steps.check_project.outputs.ready == 'true'
+        run: xcodebuild -version
+
+      - name: Archive iOS app (unsigned)
+        if: steps.check_project.outputs.ready == 'true'
+        run: |
+          mkdir -p build
+          xcodebuild archive \
+            -project iOS/AuthenticatorBlue.xcodeproj \
+            -scheme AuthenticatorBlue \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/AuthenticatorBlue.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package unsigned IPA
+        if: steps.check_project.outputs.ready == 'true'
+        run: |
+          mkdir -p build/Payload
+          cp -r build/AuthenticatorBlue.xcarchive/Products/Applications/AuthenticatorBlue.app build/Payload/
+          cd build && zip -r -y AuthenticatorBlue.ipa Payload
+
+      - name: Upload IPA artifact
+        if: steps.check_project.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuthenticatorBlue-ipa
+          path: build/AuthenticatorBlue.ipa
+          if-no-files-found: error
