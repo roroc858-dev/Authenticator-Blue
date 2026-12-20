@@ -14,7 +14,7 @@ enum BackupError: LocalizedError {
         case .weakPassword:
             return "Password must be at least 8 characters."
         case .invalidBackupFile:
-            return "The selected file is not a valid Authenticator Blue backup."
+            return "The selected file is not a valid Authenticator backup."
         case .decryptionFailed:
             return "Incorrect password or corrupted backup file."
         }

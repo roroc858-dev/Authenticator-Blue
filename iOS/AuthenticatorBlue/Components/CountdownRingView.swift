@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct CountdownRingView: View {
+    @Environment(\.colorScheme) private var colorScheme
     let remainingSeconds: Int
     let period: Int
     var size: CGFloat = 42
@@ -13,9 +14,9 @@ struct CountdownRingView: View {
 
     private var ringColor: Color {
         if remainingSeconds <= 5 {
-            return .orange
+            return .red
         }
-        return BlueTheme.secondaryBlue
+        return MonoTheme.accent(for: colorScheme)
     }
 
     var body: some View {
@@ -34,7 +35,7 @@ struct CountdownRingView: View {
 
             Text("\(remainingSeconds)s")
                 .font(.system(size: size * 0.27, weight: .semibold, design: .rounded).monospacedDigit())
-                .foregroundStyle(remainingSeconds <= 5 ? .orange : .primary)
+                .foregroundStyle(remainingSeconds <= 5 ? .red : .primary)
         }
         .frame(width: size, height: size)
     }

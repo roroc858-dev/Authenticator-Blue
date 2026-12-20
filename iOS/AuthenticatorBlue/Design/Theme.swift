@@ -1,8 +1,8 @@
 import SwiftUI
 
 enum AppThemeMode: String, CaseIterable, Identifiable {
-    case dark = "Dark"
-    case light = "Light"
+    case dark = "Black"
+    case light = "White"
     case system = "Auto"
 
     var id: String { rawValue }
@@ -16,18 +16,26 @@ enum AppThemeMode: String, CaseIterable, Identifiable {
     }
 }
 
-enum BlueTheme {
-    static let primaryBlue = Color(red: 0x16 / 255.0, green: 0x77 / 255.0, blue: 0xFF / 255.0)
-    static let deepNavy = Color(red: 0x07 / 255.0, green: 0x16 / 255.0, blue: 0x29 / 255.0)
-    static let secondaryBlue = Color(red: 0x36 / 255.0, green: 0x9B / 255.0, blue: 0xFF / 255.0)
+enum MonoTheme {
+    static func accent(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark ? .white : .black
+    }
+
+    static func invertedAccent(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark ? .black : .white
+    }
+
+    static func subtleSurface(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark ? Color.white.opacity(0.10) : Color.black.opacity(0.06)
+    }
 
     static func backgroundGradient(for colorScheme: ColorScheme) -> LinearGradient {
         if colorScheme == .dark {
             return LinearGradient(
                 colors: [
-                    deepNavy,
-                    Color(red: 0x0A / 255.0, green: 0x23 / 255.0, blue: 0x45 / 255.0),
-                    deepNavy
+                    Color.black,
+                    Color(white: 0.08),
+                    Color.black
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
@@ -35,9 +43,9 @@ enum BlueTheme {
         } else {
             return LinearGradient(
                 colors: [
-                    Color(red: 0xEE / 255.0, green: 0xF4 / 255.0, blue: 0xFF / 255.0),
-                    Color(red: 0xDC / 255.0, green: 0xEA / 255.0, blue: 0xFF / 255.0),
-                    Color(red: 0xF5 / 255.0, green: 0xF8 / 255.0, blue: 0xFF / 255.0)
+                    Color.white,
+                    Color(white: 0.94),
+                    Color.white
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
@@ -47,7 +55,7 @@ enum BlueTheme {
 }
 
 extension View {
-    /// Applies native iOS 26 Liquid Glass when available, with a translucent material fallback.
+    /// Applies native iOS 26 Liquid Glass when available, with a monochrome translucent fallback.
     @ViewBuilder
     func liquidGlassCard(cornerRadius: CGFloat = 20) -> some View {
         #if compiler(>=6.2)
@@ -66,7 +74,7 @@ extension View {
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.16), lineWidth: 1)
+                    .strokeBorder(Color.primary.opacity(0.14), lineWidth: 1)
             )
     }
 }

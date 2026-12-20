@@ -90,7 +90,7 @@ final class BiometricAuthService {
         do {
             let success = try await context.evaluatePolicy(
                 .deviceOwnerAuthentication,
-                localizedReason: "Unlock Authenticator Blue to view your verification codes."
+                localizedReason: "Unlock Authenticator to view your verification codes."
             )
             if success {
                 isLocked = false

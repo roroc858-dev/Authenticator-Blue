@@ -72,7 +72,7 @@ struct QRScannerView: View {
                 } label: {
                     Image(systemName: isTorchOn ? "bolt.fill" : "bolt.slash.fill")
                         .font(.headline)
-                        .foregroundStyle(isTorchOn ? BlueTheme.secondaryBlue : .white)
+                        .foregroundStyle(.white)
                         .frame(width: 42, height: 42)
                         .background(.ultraThinMaterial, in: Circle())
                 }
@@ -83,9 +83,9 @@ struct QRScannerView: View {
             Spacer()
 
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .strokeBorder(BlueTheme.secondaryBlue, lineWidth: 3)
+                .strokeBorder(Color.white, lineWidth: 3)
                 .frame(width: 240, height: 240)
-                .shadow(color: BlueTheme.primaryBlue.opacity(0.6), radius: 12)
+                .shadow(color: .white.opacity(0.35), radius: 12)
 
             VStack(spacing: 6) {
                 Text("Scan QR Code")
@@ -103,10 +103,10 @@ struct QRScannerView: View {
             PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
                 Label("Choose from Photos", systemImage: "photo.on.rectangle")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.black)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
-                    .background(BlueTheme.primaryBlue, in: Capsule())
+                    .background(Color.white, in: Capsule())
             }
             .padding(.bottom, 36)
         }
@@ -116,7 +116,7 @@ struct QRScannerView: View {
         VStack(spacing: 16) {
             Image(systemName: "camera.fill")
                 .font(.system(size: 44))
-                .foregroundStyle(BlueTheme.secondaryBlue)
+                .foregroundStyle(.white)
             Text("Camera Access Needed")
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(.white)

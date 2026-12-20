@@ -6,7 +6,7 @@ struct AuthenticatorBlueApp: App {
 
     @State private var store = AccountStore()
     @State private var authService = BiometricAuthService()
-    @AppStorage("AuthenticatorBlue.themeMode") private var themeModeRaw = AppThemeMode.dark.rawValue
+    @AppStorage("Authenticator.themeMode") private var themeModeRaw = AppThemeMode.dark.rawValue
 
     private var themeModeBinding: Binding<AppThemeMode> {
         Binding(
@@ -29,12 +29,12 @@ struct AuthenticatorBlueApp: App {
                     LockScreenView(authService: authService)
                         .transition(.opacity)
                 } else if scenePhase != .active {
-                    BlueTheme.backgroundGradient(for: .dark)
+                    MonoTheme.backgroundGradient(for: .dark)
                         .ignoresSafeArea()
                         .overlay {
-                            Image(systemName: "lock.shield.fill")
+                            Image(systemName: "key.fill")
                                 .font(.system(size: 54))
-                                .foregroundStyle(BlueTheme.secondaryBlue)
+                                .foregroundStyle(.white)
                         }
                 }
             }

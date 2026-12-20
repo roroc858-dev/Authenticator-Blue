@@ -12,7 +12,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                BlueTheme.backgroundGradient(for: colorScheme)
+                MonoTheme.backgroundGradient(for: colorScheme)
                     .ignoresSafeArea()
 
                 ScrollView {
@@ -79,7 +79,7 @@ struct SettingsView: View {
 
             VStack(spacing: 12) {
                 HStack {
-                    Label("Theme", systemImage: "moon.stars.fill")
+                    Label("Theme", systemImage: "circle.lefthalf.filled")
                     Spacer()
                     Picker("Theme", selection: $themeMode) {
                         ForEach(AppThemeMode.allCases) { mode in
@@ -103,20 +103,15 @@ struct SettingsView: View {
 
             VStack(spacing: 14) {
                 HStack(spacing: 14) {
-                    ZStack {
-                        Circle()
-                            .fill(
-                                LinearGradient(
-                                    colors: [BlueTheme.primaryBlue, BlueTheme.secondaryBlue],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                            .frame(width: 52, height: 52)
-                        Text("SR")
-                            .font(.headline.weight(.bold))
-                            .foregroundStyle(.white)
-                    }
+                    Image("DeveloperPhoto")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 58, height: 58)
+                        .clipShape(Circle())
+                        .overlay(
+                            Circle()
+                                .strokeBorder(MonoTheme.accent(for: colorScheme).opacity(0.35), lineWidth: 1.5)
+                        )
 
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 6) {
@@ -124,10 +119,10 @@ struct SettingsView: View {
                                 .font(.headline)
                             Text("By ShotDi")
                                 .font(.caption2.weight(.semibold))
-                                .foregroundStyle(BlueTheme.secondaryBlue)
+                                .foregroundStyle(MonoTheme.invertedAccent(for: colorScheme))
                                 .padding(.horizontal, 7)
                                 .padding(.vertical, 2)
-                                .background(BlueTheme.primaryBlue.opacity(0.18), in: Capsule())
+                                .background(MonoTheme.accent(for: colorScheme), in: Capsule())
                         }
                         Text("iOS & Swift Developer")
                             .font(.caption)
@@ -147,32 +142,15 @@ struct SettingsView: View {
                 Divider()
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Social Developer")
+                    Text("Social Media")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
 
-                    HStack(spacing: 10) {
-                        if let githubURL = URL(string: "https://github.com/roroc858-dev") {
-                            Link(destination: githubURL) {
-                                Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.white)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 10)
-                                    .background(BlueTheme.primaryBlue, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            }
-                        }
-
-                        if let repoURL = URL(string: "https://github.com/roroc858-dev/Authenticator-Blue") {
-                            Link(destination: repoURL) {
-                                Label("Source Repo", systemImage: "star.fill")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(BlueTheme.secondaryBlue)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 10)
-                                    .background(BlueTheme.primaryBlue.opacity(0.18), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            }
-                        }
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                        socialButton(title: "YouTube", systemImage: "play.rectangle.fill", urlString: "https://www.youtube.com")
+                        socialButton(title: "TikTok", systemImage: "music.note", urlString: "https://www.tiktok.com")
+                        socialButton(title: "Facebook", systemImage: "person.2.fill", urlString: "https://www.facebook.com")
+                        socialButton(title: "X", systemImage: "bubble.left.fill", urlString: "https://x.com")
                     }
 
                     Button {
@@ -190,17 +168,31 @@ struct SettingsView: View {
                             Spacer()
                             Text(copiedHandle ? "Copied" : "Copy")
                                 .font(.caption2.weight(.semibold))
-                                .foregroundStyle(BlueTheme.secondaryBlue)
+                                .foregroundStyle(MonoTheme.accent(for: colorScheme))
                         }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 9)
-                        .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .background(MonoTheme.subtleSurface(for: colorScheme), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .buttonStyle(.plain)
                 }
             }
             .padding(16)
             .liquidGlassCard(cornerRadius: 20)
+        }
+    }
+
+    @ViewBuilder
+    private func socialButton(title: String, systemImage: String, urlString: String) -> some View {
+        if let url = URL(string: urlString) {
+            Link(destination: url) {
+                Label(title, systemImage: systemImage)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(MonoTheme.accent(for: colorScheme))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .background(MonoTheme.subtleSurface(for: colorScheme), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
         }
     }
 
@@ -226,7 +218,7 @@ struct SettingsView: View {
                     showAbout = true
                 } label: {
                     HStack {
-                        Label("About Authenticator Blue", systemImage: "info.circle")
+                        Label("About Authenticator", systemImage: "info.circle")
                         Spacer()
                         Image(systemName: "chevron.right")
                             .foregroundStyle(.secondary)
@@ -259,12 +251,18 @@ struct SettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    Image(systemName: "lock.shield.fill")
-                        .font(.system(size: 56))
-                        .foregroundStyle(BlueTheme.secondaryBlue)
+                    Image("DeveloperPhoto")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 84, height: 84)
+                        .clipShape(Circle())
+                        .overlay(
+                            Circle()
+                                .strokeBorder(MonoTheme.accent(for: colorScheme).opacity(0.4), lineWidth: 2)
+                        )
 
                     VStack(spacing: 4) {
-                        Text("Authenticator Blue")
+                        Text("Authenticator")
                             .font(.title2.weight(.bold))
                         Text("Version 1.0.0 · By ShotDi")
                             .font(.subheadline)
@@ -287,7 +285,7 @@ struct SettingsView: View {
                             .font(.headline)
                         Text("Built by Sovann Rotha (ShotDi)")
                             .font(.subheadline.weight(.medium))
-                        Text("Age: 15 · Born: 10/09/2011")
+                        Text("Age: 15 · Date of Birth: 10/09/2011")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         Text("Battambang, Cambodia")
@@ -317,7 +315,7 @@ struct SettingsView: View {
                     Text("Privacy First, By Design")
                         .font(.title3.weight(.bold))
 
-                    Text("Authenticator Blue operates completely offline for authentication. Your TOTP secret keys are stored exclusively in Apple Keychain on your device and are never transmitted to any server.")
+                    Text("Authenticator operates completely offline for authentication. Your TOTP secret keys are stored exclusively in Apple Keychain on your device and are never transmitted to any server.")
                     Text("No analytics, tracking SDKs, or telemetry are included in this application. Encrypted backups are created locally using a password you choose and are never uploaded unless you explicitly save them to a cloud folder such as iCloud Drive.")
                 }
                 .font(.subheadline)

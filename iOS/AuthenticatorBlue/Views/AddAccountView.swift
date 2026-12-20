@@ -17,12 +17,12 @@ struct AddAccountView: View {
     @State private var period: Int = 30
     @State private var errorMessage: String?
 
-    private let presets = ["Google", "GitHub", "Discord", "Microsoft"]
+    private let presets = ["Google", "Facebook", "Discord", "Microsoft"]
 
     var body: some View {
         NavigationStack {
             ZStack {
-                BlueTheme.backgroundGradient(for: colorScheme)
+                MonoTheme.backgroundGradient(for: colorScheme)
                     .ignoresSafeArea()
 
                 ScrollView {
@@ -71,7 +71,7 @@ struct AddAccountView: View {
         VStack(spacing: 14) {
             Image(systemName: "qrcode.viewfinder")
                 .font(.system(size: 46))
-                .foregroundStyle(BlueTheme.secondaryBlue)
+                .foregroundStyle(MonoTheme.accent(for: colorScheme))
 
             Text("Scan QR Code")
                 .font(.title3.weight(.semibold))
@@ -86,10 +86,10 @@ struct AddAccountView: View {
             } label: {
                 Text("Scan QR Code")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(MonoTheme.invertedAccent(for: colorScheme))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(BlueTheme.primaryBlue, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(MonoTheme.accent(for: colorScheme), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
         }
         .padding(22)
@@ -103,9 +103,9 @@ struct AddAccountView: View {
             HStack(spacing: 14) {
                 Image(systemName: "keyboard")
                     .font(.title3)
-                    .foregroundStyle(BlueTheme.secondaryBlue)
+                    .foregroundStyle(MonoTheme.accent(for: colorScheme))
                     .frame(width: 40, height: 40)
-                    .background(BlueTheme.primaryBlue.opacity(0.18), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .background(MonoTheme.subtleSurface(for: colorScheme), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Enter Manually")
@@ -156,7 +156,7 @@ struct AddAccountView: View {
     private var manualEntryForm: some View {
         VStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 12) {
-                labeledField("Issuer (Service)", placeholder: "e.g. Google, GitHub", text: $issuer)
+                labeledField("Issuer (Service)", placeholder: "e.g. Google, Facebook", text: $issuer)
                 labeledField("Account Name", placeholder: "e.g. you@example.com", text: $accountName)
                 labeledField("Setup Key (Base32)", placeholder: "JBSWY3DPEHPK3PXP", text: $setupKey, autocapitalization: .characters)
             }
@@ -209,10 +209,10 @@ struct AddAccountView: View {
             } label: {
                 Text("Add Account")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(MonoTheme.invertedAccent(for: colorScheme))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
-                    .background(BlueTheme.primaryBlue, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .background(MonoTheme.accent(for: colorScheme), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
             .disabled(setupKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || accountName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .opacity(setupKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || accountName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.5 : 1.0)

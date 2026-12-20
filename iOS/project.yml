@@ -30,11 +30,11 @@ targets:
     info:
       path: AuthenticatorBlue/Resources/Info.plist
       properties:
-        CFBundleDisplayName: Authenticator Blue
+        CFBundleDisplayName: Authenticator
         CFBundleShortVersionString: "1.0.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-        NSFaceIDUsageDescription: "Authenticator Blue uses Face ID to protect your verification codes."
-        NSCameraUsageDescription: "Authenticator Blue uses the camera to scan QR codes for adding accounts."
+        NSFaceIDUsageDescription: "Authenticator uses Face ID to protect your verification codes."
+        NSCameraUsageDescription: "Authenticator uses the camera to scan QR codes for adding accounts."

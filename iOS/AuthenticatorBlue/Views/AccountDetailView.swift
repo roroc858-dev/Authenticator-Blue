@@ -28,7 +28,7 @@ struct AccountDetailView: View {
 
     var body: some View {
         ZStack {
-            BlueTheme.backgroundGradient(for: colorScheme)
+            MonoTheme.backgroundGradient(for: colorScheme)
                 .ignoresSafeArea()
 
             ScrollView {
@@ -108,10 +108,10 @@ struct AccountDetailView: View {
             } label: {
                 Label(copied ? "Copied!" : "Copy Code", systemImage: copied ? "checkmark" : "doc.on.doc")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(copied ? .white : MonoTheme.invertedAccent(for: colorScheme))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(copied ? Color.green : BlueTheme.primaryBlue, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(copied ? Color.green : MonoTheme.accent(for: colorScheme), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
         }
         .padding(22)

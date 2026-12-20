@@ -7,7 +7,7 @@ struct SecurityView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                BlueTheme.backgroundGradient(for: colorScheme)
+                MonoTheme.backgroundGradient(for: colorScheme)
                     .ignoresSafeArea()
 
                 ScrollView {
@@ -33,7 +33,7 @@ struct SecurityView: View {
                                 icon: "key.fill",
                                 title: "Encrypted Keychain Storage",
                                 subtitle: "Secrets isolated in Apple Keychain",
-                                tint: BlueTheme.secondaryBlue
+                                tint: MonoTheme.accent(for: colorScheme)
                             )
 
                             statusRow(
@@ -57,11 +57,11 @@ struct SecurityView: View {
         VStack(spacing: 12) {
             ZStack {
                 Circle()
-                    .fill(BlueTheme.primaryBlue.opacity(0.22))
+                    .fill(MonoTheme.subtleSurface(for: colorScheme))
                     .frame(width: 76, height: 76)
                 Image(systemName: "checkmark.shield.fill")
                     .font(.system(size: 38))
-                    .foregroundStyle(BlueTheme.secondaryBlue)
+                    .foregroundStyle(MonoTheme.accent(for: colorScheme))
             }
 
             Text("Your accounts are secure")
@@ -83,7 +83,7 @@ struct SecurityView: View {
                 .font(.title3)
                 .foregroundStyle(tint)
                 .frame(width: 40, height: 40)
-                .background(tint.opacity(0.16), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
@@ -103,7 +103,7 @@ struct SecurityView: View {
         VStack(alignment: .leading, spacing: 8) {
             Label("Security Best Practices", systemImage: "info.circle.fill")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(BlueTheme.secondaryBlue)
+                .foregroundStyle(MonoTheme.accent(for: colorScheme))
 
             Text("• Enable Face ID Lock in Settings to protect your codes.\n• Create an encrypted backup before switching devices.\n• Never share your 6-digit codes or setup keys.")
                 .font(.caption)

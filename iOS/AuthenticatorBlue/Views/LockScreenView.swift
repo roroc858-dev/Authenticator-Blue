@@ -5,21 +5,21 @@ struct LockScreenView: View {
 
     var body: some View {
         ZStack {
-            BlueTheme.backgroundGradient(for: .dark)
+            MonoTheme.backgroundGradient(for: .dark)
                 .ignoresSafeArea()
 
             VStack(spacing: 22) {
                 ZStack {
                     Circle()
-                        .fill(BlueTheme.primaryBlue.opacity(0.24))
+                        .fill(Color.white.opacity(0.12))
                         .frame(width: 96, height: 96)
-                    Image(systemName: "lock.shield.fill")
-                        .font(.system(size: 46))
-                        .foregroundStyle(BlueTheme.secondaryBlue)
+                    Image(systemName: "key.fill")
+                        .font(.system(size: 42))
+                        .foregroundStyle(.white)
                 }
 
                 VStack(spacing: 6) {
-                    Text("Authenticator Blue")
+                    Text("Authenticator")
                         .font(.title2.weight(.bold))
                         .foregroundStyle(.white)
                     Text("Locked for your protection")
@@ -42,10 +42,10 @@ struct LockScreenView: View {
                 } label: {
                     Label("Unlock with \(authService.biometricTypeLabel)", systemImage: "faceid")
                         .font(.headline)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.black)
                         .padding(.horizontal, 28)
                         .padding(.vertical, 14)
-                        .background(BlueTheme.primaryBlue, in: Capsule())
+                        .background(Color.white, in: Capsule())
                 }
                 .disabled(authService.isAuthenticating)
             }

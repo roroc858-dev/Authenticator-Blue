@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ServiceIconView: View {
+    @Environment(\.colorScheme) private var colorScheme
     let issuer: String
     var size: CGFloat = 48
 
@@ -11,16 +12,15 @@ struct ServiceIconView: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-                .fill(backgroundStyle)
+                .fill(MonoTheme.subtleSurface(for: colorScheme))
                 .overlay(
                     RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-                        .strokeBorder(borderColor, lineWidth: 1)
+                        .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1)
                 )
 
             iconContent
         }
         .frame(width: size, height: size)
-        .shadow(color: glowColor.opacity(0.28), radius: 6, y: 2)
     }
 
     @ViewBuilder
@@ -28,107 +28,68 @@ struct ServiceIconView: View {
         if normalized.contains("microsoft") || normalized.contains("outlook") {
             microsoftGrid
         } else if normalized.contains("google") || normalized.contains("gmail") {
-            googleBadge
+            monogram("G")
         } else if normalized.contains("github") {
-            symbolIcon("chevron.left.forwardslash.chevron.right", color: .white)
+            symbolIcon("chevron.left.forwardslash.chevron.right")
         } else if normalized.contains("discord") {
-            symbolIcon("headphones", color: Color(red: 0.45, green: 0.52, blue: 1.0))
+            symbolIcon("headphones")
         } else if normalized.contains("apple") || normalized.contains("icloud") {
-            symbolIcon("apple.logo", color: .white)
+            symbolIcon("apple.logo")
         } else if normalized.contains("facebook") || normalized.contains("meta") {
-            monogram("f", color: Color(red: 0.09, green: 0.47, blue: 0.95))
+            monogram("f")
         } else if normalized.contains("instagram") {
-            symbolIcon("camera.aperture", color: Color(red: 0.96, green: 0.32, blue: 0.56))
+            symbolIcon("camera.aperture")
         } else if normalized.contains("telegram") {
-            symbolIcon("paperplane.fill", color: Color(red: 0.18, green: 0.67, blue: 0.95))
+            symbolIcon("paperplane.fill")
         } else if normalized.contains("tiktok") {
-            symbolIcon("music.note", color: Color(red: 0.15, green: 0.92, blue: 0.88))
+            symbolIcon("music.note")
+        } else if normalized.contains("youtube") {
+            symbolIcon("play.rectangle.fill")
         } else if normalized.contains("twitter") || normalized == "x" {
-            monogram("X", color: .white)
+            monogram("X")
         } else if normalized.contains("amazon") || normalized.contains("aws") {
-            symbolIcon("shippingbox.fill", color: .orange)
+            symbolIcon("shippingbox.fill")
         } else if normalized.contains("cloudflare") {
-            symbolIcon("cloud.fill", color: .orange)
+            symbolIcon("cloud.fill")
         } else if normalized.contains("steam") {
-            symbolIcon("gamecontroller.fill", color: BlueTheme.secondaryBlue)
+            symbolIcon("gamecontroller.fill")
         } else if normalized.contains("paypal") {
-            monogram("P", color: Color(red: 0.0, green: 0.44, blue: 0.85))
+            monogram("P")
         } else {
             let letter = issuer.trimmingCharacters(in: .whitespacesAndNewlines).first.map { String($0).uppercased() }
             if let letter, !letter.isEmpty {
-                monogram(letter, color: BlueTheme.secondaryBlue)
+                monogram(letter)
             } else {
-                symbolIcon("lock.shield.fill", color: BlueTheme.secondaryBlue)
+                symbolIcon("key.fill")
             }
         }
     }
 
     private var microsoftGrid: some View {
-        let box = size * 0.22
+        let box = size * 0.21
         let gap = size * 0.05
+        let tint = MonoTheme.accent(for: colorScheme)
         return VStack(spacing: gap) {
             HStack(spacing: gap) {
-                RoundedRectangle(cornerRadius: 2).fill(Color(red: 0.95, green: 0.31, blue: 0.14)).frame(width: box, height: box)
-                RoundedRectangle(cornerRadius: 2).fill(Color(red: 0.49, green: 0.73, blue: 0.0)).frame(width: box, height: box)
+                RoundedRectangle(cornerRadius: 2).fill(tint).frame(width: box, height: box)
+                RoundedRectangle(cornerRadius: 2).fill(tint.opacity(0.75)).frame(width: box, height: box)
             }
             HStack(spacing: gap) {
-                RoundedRectangle(cornerRadius: 2).fill(Color(red: 0.0, green: 0.64, blue: 0.94)).frame(width: box, height: box)
-                RoundedRectangle(cornerRadius: 2).fill(Color(red: 1.0, green: 0.73, blue: 0.0)).frame(width: box, height: box)
+                RoundedRectangle(cornerRadius: 2).fill(tint.opacity(0.75)).frame(width: box, height: box)
+                RoundedRectangle(cornerRadius: 2).fill(tint.opacity(0.5)).frame(width: box, height: box)
             }
         }
     }
 
-    private var googleBadge: some View {
-        Text("G")
-            .font(.system(size: size * 0.50, weight: .bold, design: .rounded))
-            .foregroundStyle(
-                LinearGradient(
-                    colors: [
-                        Color(red: 0.26, green: 0.52, blue: 0.96),
-                        Color(red: 0.92, green: 0.26, blue: 0.21),
-                        Color(red: 0.98, green: 0.74, blue: 0.02),
-                        Color(red: 0.20, green: 0.66, blue: 0.33)
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-            )
-    }
-
-    private func symbolIcon(_ name: String, color: Color) -> some View {
+    private func symbolIcon(_ name: String) -> some View {
         Image(systemName: name)
             .font(.system(size: size * 0.44, weight: .semibold))
-            .foregroundStyle(color)
+            .foregroundStyle(MonoTheme.accent(for: colorScheme))
     }
 
-    private func monogram(_ text: String, color: Color) -> some View {
+    private func monogram(_ text: String) -> some View {
         Text(text)
             .font(.system(size: size * 0.46, weight: .bold, design: .rounded))
-            .foregroundStyle(color)
-    }
-
-    private var glowColor: Color {
-        if normalized.contains("google") { return Color(red: 0.26, green: 0.52, blue: 0.96) }
-        if normalized.contains("discord") { return Color(red: 0.35, green: 0.40, blue: 0.95) }
-        if normalized.contains("microsoft") { return Color(red: 0.0, green: 0.64, blue: 0.94) }
-        if normalized.contains("instagram") { return Color(red: 0.96, green: 0.32, blue: 0.56) }
-        if normalized.contains("telegram") { return Color(red: 0.18, green: 0.67, blue: 0.95) }
-        if normalized.contains("amazon") || normalized.contains("aws") || normalized.contains("cloudflare") { return .orange }
-        return BlueTheme.primaryBlue
-    }
-
-    private var backgroundStyle: LinearGradient {
-        LinearGradient(
-            colors: [
-                glowColor.opacity(0.28),
-                glowColor.opacity(0.12)
-            ],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-    }
-
-    private var borderColor: Color {
-        glowColor.opacity(0.45)
+            .foregroundStyle(MonoTheme.accent(for: colorScheme))
     }
 }

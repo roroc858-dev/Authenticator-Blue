@@ -23,7 +23,7 @@ struct BackupView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                BlueTheme.backgroundGradient(for: colorScheme)
+                MonoTheme.backgroundGradient(for: colorScheme)
                     .ignoresSafeArea()
 
                 ScrollView {
@@ -51,7 +51,7 @@ struct BackupView: View {
                 isPresented: $showFileExporter,
                 document: exportDocument,
                 contentType: .data,
-                defaultFilename: "AuthenticatorBlue-Backup.abbackup"
+                defaultFilename: "Authenticator-Backup.abbackup"
             ) { result in
                 switch result {
                 case .success:
@@ -107,11 +107,11 @@ struct BackupView: View {
         VStack(spacing: 12) {
             ZStack {
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(BlueTheme.primaryBlue.opacity(0.22))
+                    .fill(MonoTheme.subtleSurface(for: colorScheme))
                     .frame(width: 72, height: 72)
                 Image(systemName: "externaldrive.badge.checkmark")
                     .font(.system(size: 32))
-                    .foregroundStyle(BlueTheme.secondaryBlue)
+                    .foregroundStyle(MonoTheme.accent(for: colorScheme))
             }
 
             Text("Backup Your Accounts")
@@ -142,10 +142,10 @@ struct BackupView: View {
             } label: {
                 Text("Create Backup")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(MonoTheme.invertedAccent(for: colorScheme))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(BlueTheme.primaryBlue, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(MonoTheme.accent(for: colorScheme), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
             .disabled(store.accounts.isEmpty)
             .opacity(store.accounts.isEmpty ? 0.5 : 1)
@@ -167,10 +167,10 @@ struct BackupView: View {
             } label: {
                 Text("Restore")
                     .font(.headline)
-                    .foregroundStyle(BlueTheme.secondaryBlue)
+                    .foregroundStyle(MonoTheme.accent(for: colorScheme))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(BlueTheme.primaryBlue.opacity(0.16), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(MonoTheme.subtleSurface(for: colorScheme), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
         }
         .padding(18)
@@ -185,7 +185,7 @@ struct BackupView: View {
                     SecureField("Confirm Password", text: $confirmPassword)
                 }
                 Section {
-                    Text("Do not forget this password. Authenticator Blue cannot recover an encrypted backup without it.")
+                    Text("Do not forget this password. Authenticator cannot recover an encrypted backup without it.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

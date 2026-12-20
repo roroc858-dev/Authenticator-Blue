@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct MainTabView: View {
+    @Environment(\.colorScheme) private var colorScheme
     let store: AccountStore
     let authService: BiometricAuthService
     @Binding var themeMode: AppThemeMode
@@ -27,6 +28,6 @@ struct MainTabView: View {
                     Label("Settings", systemImage: "gearshape.fill")
                 }
         }
-        .tint(BlueTheme.secondaryBlue)
+        .tint(MonoTheme.accent(for: colorScheme))
     }
 }
