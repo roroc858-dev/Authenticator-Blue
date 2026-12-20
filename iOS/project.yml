@@ -1,0 +1,39 @@
+name: AuthenticatorBlue
+options:
+  bundleIdPrefix: com.authenticatorblue
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+
+packages:
+  AuthenticatorBlue:
+    path: ..
+
+targets:
+  AuthenticatorBlue:
+    type: application
+    platform: iOS
+    sources:
+      - path: AuthenticatorBlue
+        excludes:
+          - "**/.gitkeep"
+    dependencies:
+      - package: AuthenticatorBlue
+        product: AuthenticatorBlueCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.authenticatorblue.app
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    info:
+      path: AuthenticatorBlue/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Authenticator Blue
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSFaceIDUsageDescription: "Authenticator Blue uses Face ID to protect your verification codes."
+        NSCameraUsageDescription: "Authenticator Blue uses the camera to scan QR codes for adding accounts."
