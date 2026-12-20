@@ -34,10 +34,10 @@ struct AuthenticatorBlueCoreTests {
     func totpServiceRemainingSeconds() {
         let service = TOTPService()
 
-        let atStart = Date(timeIntervalSince1970: 1_700_000_010) // % 30 == 10
-        #expect(service.remainingSeconds(at: atStart, period: 30) == 20)
+        let atTenSecondsIn = Date(timeIntervalSince1970: 1_700_000_020) // 1_700_000_020 % 30 == 10
+        #expect(service.remainingSeconds(at: atTenSecondsIn, period: 30) == 20)
 
-        let atBoundary = Date(timeIntervalSince1970: 1_700_000_010 + 20) // % 30 == 0
+        let atBoundary = Date(timeIntervalSince1970: 1_700_000_040) // 1_700_000_040 % 30 == 0
         #expect(service.remainingSeconds(at: atBoundary, period: 30) == 30)
     }
 }
